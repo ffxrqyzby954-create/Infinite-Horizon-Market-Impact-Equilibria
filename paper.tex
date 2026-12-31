@@ -1,0 +1,144 @@
+\documentclass[10pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\ifdefined\pdfglyphtounicode
+\IfFileExists{glyphtounicode-cmr.tex}{\input{glyphtounicode-cmr.tex}}{}
+\pdfgentounicode=1
+\fi
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,array,enumitem,longtable,calc}
+\usepackage{xspace}
+\usepackage[hidelinks]{hyperref}
+\setlist{itemsep=2pt,topsep=5pt}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\aff}{\operatorname{aff}}
+\newcommand{\ri}{\operatorname{ri}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\co}{\preceq_{\mathrm{cx}}}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\SSM}{\mathcal S}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\res}{\mathbin{\upharpoonright}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\NWZ}{Nutz, Wang and Zhang\xspace}
+\newcommand{\sectiontitle}[1]{\section{#1}}
+\newcommand{\AW}{\mathcal{AW}_1}
+\title[Infinite-horizon market impact equilibria]{Infinite-horizon market impact equilibria at all transaction costs}
+\author{Zhouding Liu}
+\date{Preliminary Research Draft, December 31, 2026}
+\keywords{Transient price impact, Nash equilibrium, optimal execution, infinite horizon, mean--variance criterion, critical transaction cost}
+\begin{document}
+\begin{abstract}
+On an infinite discrete trading grid with exponential impact and Bachelier prices, positive risk aversion yields a unique finite-cost deterministic mean--variance Nash equilibrium for any nonnegative quadratic fee and any initial inventories. All orders admit an exponential upper bound. We solve a coercive system in the space of remaining inventories and use exponential weights to recover summable orders. With equal inventories a symmetric equilibrium also exists when independent random execution priorities enter the variance.
+\end{abstract}
+\maketitle
+
+\section{The execution game}
+Consider the mean--variance game of Luo and Schied \cite[Section 2.2]{LS}. There are $n\ge2$ traders. Trader $i$ has inventory $X_i\in\R$ and chooses deterministic orders $\xi_i\in\ell^1(\mathbb N_0)$ summing to $X_i$. Write $r=e^{-\rho}$ with $\rho>0$ and let $S^0_k=S_0+\sigma W_k$ for a standard Brownian motion $W$, with $\sigma>0$. An earlier order at $l<k$ reduces the price at $k$ by $r^{k-l}$ times its size. With execution priority averaged at each date, the liquidation cost is
+\begin{equation}\label{eq:cost}
+ C_i=\sum_{k\ge0}\xi_{i,k}\left[-S^0_k+
+ \sum_{l<k} r^{k-l}\sum_j\xi_{j,l}
+ +\tfrac12\sum_j \xi_{j,k}+\theta\xi_{i,k}\right].
+\end{equation}
+Each trader minimizes $\E C_i+(\gamma/2)\Var C_i$, with $\gamma>0$ and $\theta\ge0$. We compare orders for which the cost series converges in probability with finite variance. Absolute summability alone does not ensure convergence of the Brownian term. We treat realized execution priorities in Section~\ref{sec:realized}.
+
+\begin{theorem}\label{thm:main}
+For every choice of the above parameters and inventories there is exactly one finite-cost deterministic Nash equilibrium. For some $s>1$ and $K<\infty$ its orders satisfy $|\xi_{i,k}|\le Ks^{-k}$ for all $i,k$.
+\end{theorem}
+
+For example, take $n=2$, $X_1=X_2=1$, $\rho=\log 2$, $\gamma=\sigma=1$ and $\theta=1$. The theorem gives an equilibrium away from the critical fee $1/4$. This answers the conjecture following Proposition 2.12 of \cite{LS} for the deterministic mean--variance game. The geometric tail used in the proof of Theorem 2.11 there is a specific form of strategy. If exponential decay in Proposition 2.12 is understood as an exponential upper bound, Theorem~\ref{thm:main} contradicts that assertion as well. Our argument makes no claim about optimality against adapted deviations for exponential utility.
+
+\section{Remaining inventories}
+Let $H=\ell^2(\{1,2,\ldots\})$, $E=\ell^2(\mathbb N_0)$, with real scalars. For an order sequence write $h_k=\sum_{l\ge k}\xi_l$ for $k\ge1$. Then $\xi=Xe_0+Dh$ where
+\[
+ (Dh)_0=-h_1,\qquad (Dh)_k=h_k-h_{k+1}\quad(k\ge1).
+\]
+The difference map $D:H\to E$ has norm at most two. To see why $H$ captures every finite-cost deviation, write $\Delta W_j=W_j-W_{j-1}$. Then
+\[
+ \sum_{k=0}^N \xi_k W_k=\sum_{j=1}^N (h_j-h_{N+1})\Delta W_j.
+\]
+The deterministic terms of \eqref{eq:cost} converge absolutely. If the Gaussian sums converge in probability, their centered Gaussian differences converge to zero in probability and hence in $L^2$. The coefficient vectors padded by zeros are therefore Cauchy in $H$. As $h_{N+1}\to0$, their coordinate limits are $h_j$. Thus $h\in H$ and the variance in \eqref{eq:cost} equals $\sigma^2\|h\|^2$. We will only need the converse for exponentially bounded orders.
+
+On $E$ introduce the matrices
+\[
+ R_{kl}=r^{|k-l|},\qquad L_{kl}=r^{k-l}\ind_{\{k>l\}}+\tfrac12\ind_{\{k=l\}},
+ \qquad A=R+2\theta I.
+\]
+They are bounded by absolute row and column sums, $R=L+L^*$, and $R\ge0$ since its Fourier symbol is $(1-r^2)/(1-2r\cos t+r^2)$. Put $\kappa=\gamma\sigma^2$. Up to the constant $-X_i S_0$ the objective extends to $H^n$ as
+\begin{equation}\label{eq:F}
+ F_i=\tfrac12\langle \xi_i,A\xi_i\rangle+
+  \left\langle \xi_i,L\sum_{j\ne i}\xi_j\right\rangle+
+  \tfrac{\kappa}{2}\|h_i\|^2.
+\end{equation}
+Extend $D$ componentwise, put $x=(X_i e_0)_i$ and let $(Bz)_i=Az_i+L\sum_{j\ne i}z_j$. For $z\in E^n$,
+\[
+ \langle z,Bz\rangle=\tfrac12\sum_i\langle z_i,Rz_i\rangle+
+ \tfrac12\left\langle\sum_i z_i,R\sum_i z_i\right\rangle+
+ 2\theta\sum_i\|z_i\|^2\ge0.
+\]
+The system for vanishing unilateral derivatives is
+\begin{equation}\label{eq:system}
+ T h=b,\qquad T=\kappa I+D^*BD,\qquad b=-D^*Bx.
+\end{equation}
+Since $\langle h,Th\rangle\ge\kappa\|h\|^2$, $T$ is bounded below and has closed range. Its adjoint satisfies the same estimate, so the range is dense. Thus there is a unique solution and $\|T^{-1}\|\le1/\kappa$.
+
+\section{Returning to summable orders}
+\begin{lemma}\label{lem:exp}
+The solution of \eqref{eq:system} satisfies $\sum_{i,k}s^{2k}|h_{i,k}|^2<\infty$ for some $s>1$. This also holds if $B$ is replaced by $B$ plus any bounded nonnegative diagonal matrix, or in the single common strategy equation with $B=A+(n-1)L$ plus such a diagonal.
+\end{lemma}
+\begin{proof}
+In each case $B$ has nonnegative quadratic form and its time blocks are bounded by a constant times $r^{|k-l|}$. For a matrix $M$ write $M[s]_{kl}=s^{k-l}M_{kl}$ with the corresponding time indices. For $1<s<1/r$ the matrices $D[s]$, $D^*[s]$ and $B[s]$ act boundedly and tend in operator norm to the originals as $s\downarrow1$. Indeed, the first two have only two diagonals, and the absolute block row and column sums of $B[s]-B$ are bounded by a constant times
+\[
+ \sum_{j\ge1} r^j\big(|s^j-1|+|s^{-j}-1|\big)\longrightarrow0.
+\]
+Here $D^*[s]$ means weighting the entries of $D^*$ itself. It follows that $T_s=\kappa I+D^*[s]B[s]D[s]$ is invertible for $s>1$ close enough to one. Also $b_s=(s^k b_{i,k})_{i,k}$ belongs to $H^n$ since $x$ is supported at zero. Solve $T_s g=b_s$ and set $\widetilde h_{i,k}=s^{-k}g_{i,k}$. The entrywise identities, justified by absolute convergence of each row against an $\ell^2$ vector, give $T\widetilde h=b$. Uniqueness proves $\widetilde h=h$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The lemma gives the claimed bound on orders by differencing. They are absolutely summable and sum to $X_i$ by telescoping. Their Brownian series converge absolutely almost surely and in $L^2$ since $\sum_k|\xi_{i,k}|\sqrt{k}<\infty$. At the solution of \eqref{eq:system}, a unilateral change of inventory by $u\in H$ increases \eqref{eq:F} by
+\[
+ \tfrac12\langle Du,A Du\rangle+\tfrac{\kappa}{2}\|u\|^2.
+\]
+This covers every finite-cost deviation. Conversely, at any original finite-cost equilibrium, each finitely supported inventory perturbation in either direction gives a valid finite change of orders with sum zero. All such directional derivatives vanish. Density in $H$ gives \eqref{eq:system}, proving uniqueness.
+\end{proof}
+
+\section{Realized random priorities}\label{sec:realized}
+Suppose instead that at each date an independent uniform permutation, independent also of prices, determines priority. Replace the half-sum in \eqref{eq:cost} by half the trader's own order plus the sum of preceding rivals' orders.
+\begin{proposition}
+For equal initial inventories this game has a unique symmetric finite-cost deterministic equilibrium at every $\theta\ge0$. Its orders admit an exponential bound.
+\end{proposition}
+\begin{proof}
+Against rivals using a common $\xi$, the number preceding a trader is uniform on $\{0,\ldots,n-1\}$, with variance $a=(n^2-1)/12$. Independence adds $(\gamma a/2)\sum_k\xi_{i,k}^2\xi_k^2$ to \eqref{eq:F}. The priority series converges absolutely for summable orders. With $z=Xe_0+Dh$ and $B_c=A+(n-1)L$, the symmetric unilateral derivative is therefore
+\[
+ F(h)=\kappa h+D^*(B_c z+\gamma a z^3),
+\]
+where powers are coordinatewise. This map is $\kappa$-strongly monotone by monotonicity of the cube and positivity of the quadratic form of $B_c$. It is Lipschitz on bounded balls since $\|\cdot\|_\infty\le\|\cdot\|_2$.
+
+Choose a closed ball centered at zero of radius $R_0>\|F(0)\|/\kappa$. If $M$ is a Lipschitz bound there, the map $h\mapsto h-tF(h)$ followed by projection onto the ball has Lipschitz constant at most $(1-2t\kappa+t^2M^2)^{1/2}<1$ for sufficiently small $t>0$. Its fixed point cannot be on the boundary, since projection there implies $\langle F(h),h\rangle\le0$ whereas strong monotonicity gives strict positivity. This yields a unique zero. At that zero freeze the bounded nonnegative diagonal $\gamma a\,\mathrm{diag}(z_k^2)$ and apply Lemma~\ref{lem:exp} to $B_c$ plus this diagonal. The orders are admissible, and strict convexity in a single trader's inventory proves optimality. As before, finite perturbations force the equation at every symmetric equilibrium.
+\end{proof}
+\begin{thebibliography}{1}
+\bibitem{LS} X. Luo and A. Schied, \emph{Nash equilibrium for risk-averse investors in a market impact game with transient price impact}, \href{https://arxiv.org/abs/1807.03813v2}{arXiv:1807.03813v2}.
+\end{thebibliography}
+\end{document}
